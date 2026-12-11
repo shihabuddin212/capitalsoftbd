@@ -6,13 +6,13 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Eye, EyeOff, Lock, User, Loader2, ShieldCheck } from "lucide-react";
 
-export function AdminLoginForm() {
+export function AdminLoginForm({ initialError = "" }: { initialError?: string }) {
   const router = useRouter();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(initialError);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -29,7 +29,7 @@ export function AdminLoginForm() {
       if (!res.ok) {
         throw new Error(data?.error || "Authentication failed.");
       }
-      router.push("/admin");
+      router.replace("/admin");
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to sign in.");
@@ -75,7 +75,12 @@ export function AdminLoginForm() {
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+          <form
+            action="/api/auth/login"
+            method="post"
+            onSubmit={handleSubmit}
+            className="mt-6 space-y-4"
+          >
             <div>
               <label
                 htmlFor="admin-username"
@@ -84,9 +89,10 @@ export function AdminLoginForm() {
                 User ID
               </label>
               <div className="relative">
-                <User className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <User className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="admin-username"
+                  name="username"
                   type="text"
                   required
                   autoComplete="username"
@@ -106,21 +112,22 @@ export function AdminLoginForm() {
                 Password
               </label>
               <div className="relative">
-                <Lock className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Lock className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="admin-password"
+                  name="password"
                   type={showPassword ? "text" : "password"}
                   required
                   autoComplete="current-password"
                   placeholder="Enter Password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-[#f8faff] pl-10 pr-11 py-3 text-sm text-slate-900 focus:border-[#0062e6] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 bg-[#f8faff] pl-10 pr-12 py-3 text-sm text-slate-900 focus:border-[#0062e6] focus:bg-white focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 cursor-pointer text-slate-500 hover:text-[#0062e6] p-1.5 rounded-lg hover:bg-slate-100 transition-colors"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -137,7 +144,7 @@ export function AdminLoginForm() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-brand-gradient px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_25px_rgba(0,98,230,0.3)] hover:brightness-110 transition-all disabled:opacity-60"
+              className="w-full cursor-pointer inline-flex items-center justify-center gap-2 rounded-xl bg-brand-gradient px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_25px_rgba(0,98,230,0.3)] hover:brightness-110 transition-all disabled:opacity-60"
             >
               {loading ? (
                 <>

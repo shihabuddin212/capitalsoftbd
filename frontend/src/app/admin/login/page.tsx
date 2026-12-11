@@ -4,10 +4,15 @@ import { AdminLoginForm } from "@/components/admin/AdminLoginForm";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminLoginPage() {
+export default async function AdminLoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>;
+}) {
   const session = await getAdminSession();
   if (session) {
     redirect("/admin");
   }
-  return <AdminLoginForm />;
+  const { error } = await searchParams;
+  return <AdminLoginForm initialError={error || ""} />;
 }
