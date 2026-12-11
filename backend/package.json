@@ -1,0 +1,15 @@
+{
+  "name": "capital-soft-bd-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dedicated Node.js + SQLite REST API & Admin CMS backend for Capital Soft BD",
+  "scripts": {
+    "dev": "node --watch src/server.mjs",
+    "start": "node src/server.mjs",
+    "test": "node src/test-api.mjs"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
